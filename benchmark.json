@@ -1,0 +1,95 @@
+{
+  "test": "Mandarin ASR, Mac M1 8 GB, one process per batch, load and TXT/SRT export included",
+  "duration_s": 419.56,
+  "reference_chars": 1316,
+  "models": {
+    "Whisper large-v3-turbo FP16 whisper.cpp": {
+      "seconds": 73.17670845899556,
+      "errors": 104,
+      "insertions": 44,
+      "deletions": 30,
+      "substitutions": 30,
+      "cer": 7.90273556231003,
+      "repeats": 1
+    },
+    "Whisper R3b MLX": {
+      "seconds": 22.43255324999336,
+      "errors": 68,
+      "insertions": 7,
+      "deletions": 27,
+      "substitutions": 34,
+      "cer": 5.167173252279635,
+      "repeats": 0
+    }
+  },
+  "release_replays_s": [
+    27.70042187499348,
+    25.499991042001056,
+    25.761458749999292
+  ],
+  "files": [
+    {
+      "clip": "hold-short-01",
+      "duration_s": 5.4,
+      "chars": 16,
+      "baseline_errors": 1,
+      "r3b_errors": 1
+    },
+    {
+      "clip": "hold-long-01",
+      "duration_s": 117.54,
+      "chars": 419,
+      "baseline_errors": 28,
+      "r3b_errors": 28
+    },
+    {
+      "clip": "hold-short-02",
+      "duration_s": 11.46,
+      "chars": 53,
+      "baseline_errors": 1,
+      "r3b_errors": 1
+    },
+    {
+      "clip": "hold-short-03",
+      "duration_s": 7.2,
+      "chars": 19,
+      "baseline_errors": 0,
+      "r3b_errors": 0
+    },
+    {
+      "clip": "hold-long-02",
+      "duration_s": 118.14,
+      "chars": 381,
+      "baseline_errors": 25,
+      "r3b_errors": 31
+    },
+    {
+      "clip": "hold-short-04",
+      "duration_s": 21.42,
+      "chars": 75,
+      "baseline_errors": 0,
+      "r3b_errors": 0
+    },
+    {
+      "clip": "hold-short-05",
+      "duration_s": 6.36,
+      "chars": 30,
+      "baseline_errors": 1,
+      "r3b_errors": 1
+    },
+    {
+      "clip": "hold-long-03",
+      "duration_s": 118.9,
+      "chars": 272,
+      "baseline_errors": 47,
+      "r3b_errors": 5
+    },
+    {
+      "clip": "hold-short-06",
+      "duration_s": 13.14,
+      "chars": 51,
+      "baseline_errors": 1,
+      "r3b_errors": 1
+    }
+  ]
+}

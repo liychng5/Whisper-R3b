@@ -1,5 +1,16 @@
 # Whisper R3b
 
+**在 M1 8 GB Mac 上，约 7 分钟的普通话录音用 22.43 秒转完。** 与原版 Whisper Large v3 Turbo 的 FP16 复核流程相比，本次端到端耗时减少 **69.34%**，转写吞吐量达到原来的 **3.26 倍**。同批录音的字错率从 **7.90% 降至 5.17%**。
+
+| 同一批 9 段普通话录音 | 耗时 | 转写速度 | 字符错误 | 字错率 ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| 原版 Whisper Large v3 Turbo · whisper.cpp FP16 | 73.18 秒 | 5.73 倍实时 | 104 | 7.90% |
+| **R3b · MLX** | **22.43 秒** | **18.70 倍实时** | **68** | **5.17%** |
+
+**发布包复测**　全新环境连续运行三轮，中位数为 **25.76 秒**，较上述原版记录仍节省约 **65%** 的时间。三轮的所有文字和字幕均与研发版逐字节一致。
+
+这组对照包含 6 段短朗读和 3 段拼接长录音，共 419.56 秒、1,316 个参考字。两个入口各运行一轮，均计入进程启动、加载模型、识别和写出 TXT、SRT。耗时反映整套推理流程的差异。字错率改善主要来自一段长录音避免了复读，剔除该段后 R3b 合计多错 6 字。[查看逐段统计与复测](MODEL_CARD.md#performance)
+
 **在 Apple 芯片 Mac 上离线转写普通话和耳语，输出简体中文 TXT 和带时间轴的 SRT 字幕。**
 
 R3b 是 Whisper Large v3 Turbo 的中文适配模型。它根据声音特征自动切换普通话和耳语权重，支持按停顿拆分长录音，检查疑似复读并抑制部分无语音误输出。推理使用 MLX，已在 8 GB 内存的 M1 Mac 上测试。
@@ -41,5 +52,7 @@ bash install.sh
 耳语测试含两位说话人各读 24 句。错误统计涵盖替换、删除和插入。结果来自同集复测，适用于这批录音。更多训练细节、分流成绩、端到端耗时和限制见[模型卡](MODEL_CARD.md)。
 
 ## English
+
+On a 419.56-second Mandarin batch, R3b took **22.43 s vs 73.18 s** for the FP16 whisper.cpp reference on an 8 GB M1 Mac. Character error rate was **5.17% vs 7.90%**. The gain in accuracy largely came from one repetition-heavy clip.
 
 Whisper R3b is a local Mandarin ASR model for Apple Silicon. The [compact package](https://github.com/liychng5/Whisper-R3b/raw/refs/heads/main/R3b-MLX.zip) contains trained short and long decoder adapters, a whispered speech encoder adapter, a noise-aware router and the Python inference source. Unzip it, enter `R3b-MLX`, and run `bash install.sh` with native arm64 Python 3.13. Installation reconstructs and verifies the inference weights from the pinned Whisper base. Audio stays on the Mac. The individual adapters require the included MLX runtime.
